@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Open, edit, and export an unprotected FuGrade gradebook in your browser.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+  <title>FuGrade Web</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">F</span> FuGrade<span class="brand-web">Web</span></a>
+      <div class="header-actions">
+        <a class="repo" href="https://github.com/tungrg/FUGE_multi_platform">GitHub</a>
+        <button id="open-again" type="button" hidden>Open file</button>
+        <button id="save" class="primary" type="button" hidden>Download .fg</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <noscript><p>Enable JavaScript to edit FuGrade files in your browser.</p></noscript>
+    <p id="notice" class="notice" role="status" aria-live="polite" hidden></p>
+
+    <section id="welcome" class="welcome" aria-labelledby="welcome-title">
+      <div class="intro">
+        <h1 id="welcome-title">Your FuGrade<br>gradebook, online.</h1>
+        <p>Open a class gradebook, edit marks, and download an updated copy. Your student data stays in this browser.</p>
+      </div>
+      <div id="drop-zone" class="drop-zone">
+        <div class="sheet-symbol" aria-hidden="true"><i></i><i></i><i></i></div>
+        <h2>Open a gradebook</h2>
+        <p>Drop an unprotected .fg or XML file here.</p>
+        <button class="primary" id="choose" type="button">Choose file</button>
+        <button class="text-button" id="example" type="button">Try an example</button>
+      </div>
+    </section>
+    <input id="open-file" type="file" accept=".fg,.xml,text/xml,application/xml" hidden>
+
+    <section id="editor" aria-labelledby="class-title" hidden>
+      <div class="class-heading">
+        <div>
+          <p id="filename" class="filename"></p>
+          <h1 id="class-title"></h1>
+          <p id="semester" class="muted"></p>
+        </div>
+        <p id="save-state" class="save-state" aria-live="polite"></p>
+      </div>
+
+      <div class="workbook">
+        <div class="toolbar">
+          <label class="field">Class <select id="class-select"></select></label>
+          <label class="check"><input id="merge" type="checkbox"> Show all classes</label>
+          <label class="field search">Search <input id="search" type="search" placeholder="Name or roll number"></label>
+          <span id="student-count" class="muted count" aria-live="polite"></span>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Grade table">
+          <table>
+            <thead id="table-head"></thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+        <div id="class-actions" class="toolbar tools" aria-label="Class actions">
+          <div class="group">
+            <button id="add-student" type="button">Add student</button>
+            <button id="add-column" type="button">Add grade column</button>
+          </div>
+          <div class="group">
+            <button id="import" type="button">Import spreadsheet</button>
+            <button id="csv" type="button">Export CSV</button>
+            <button id="xlsx" type="button">Export Excel</button>
+          </div>
+          <div class="group clear-group">
+            <select id="clear-column" aria-label="Grade column to clear"></select>
+            <button id="clear" type="button">Clear column</button>
+          </div>
+        </div>
+        <p id="merge-note" class="merge-note" hidden>Choose a single class to add rows or columns, import, export, or clear a column.</p>
+      </div>
+    </section>
+
+    <footer class="footer">Files are processed locally. Changes stay in this tab until you download a copy.</footer>
+  </main>
+
+  <dialog id="student-dialog" aria-labelledby="student-title">
+    <form id="student-form">
+      <h2 id="student-title">Add student</h2>
+      <label class="field">Roll number <input id="roll" required maxlength="40"></label>
+      <label class="field">Student name <input id="name" required maxlength="160"></label>
+      <p class="form-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" data-cancel>Cancel</button>
+        <button type="submit" class="primary">Add student</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="column-dialog" aria-labelledby="column-title">
+    <form id="column-form">
+      <h2 id="column-title">Add grade column</h2>
+      <label class="field">Column name <input id="column" required maxlength="160"></label>
+      <p class="form-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" data-cancel>Cancel</button>
+        <button type="submit" class="primary">Add column</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="import-dialog" aria-labelledby="import-title">
+    <form id="import-form">
+      <h2 id="import-title">Import spreadsheet</h2>
+      <p>Choose a CSV or Excel file with <strong>Roll</strong> and <strong>Student</strong> columns. Matching roll numbers are updated. Rows and columns absent from the file are kept.</p>
+      <p>Blank grade cells clear the corresponding marks. Excel imports use the first worksheet.</p>
+      <label class="field">Spreadsheet file <input id="import-file" type="file" accept=".csv,.xlsx" required></label>
+      <p class="form-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" data-cancel>Cancel</button>
+        <button id="import-submit" type="submit" class="primary">Import</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
